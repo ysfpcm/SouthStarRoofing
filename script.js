@@ -21,14 +21,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeMobileMenu = (restoreFocus = false) => {
         mobileMenu.classList.remove('active');
         menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
         if (restoreFocus) {
             menuToggle.focus();
         }
     };
 
     menuToggle.addEventListener('click', () => {
+        if (mobileMenu.classList.contains('active')) {
+            closeMobileMenu(true);
+            return;
+        }
         mobileMenu.classList.add('active');
         menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', 'Close menu');
         closeMenu.focus();
     });
 
