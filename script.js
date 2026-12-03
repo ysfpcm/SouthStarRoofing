@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('focusin', event => {
-        if (mobileMenu.classList.contains('active') && !mobileMenu.contains(event.target)) {
+        if (mobileMenu.classList.contains('active') && !mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) {
             closeMobileMenu();
         }
     });
