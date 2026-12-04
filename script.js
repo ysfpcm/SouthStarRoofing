@@ -67,10 +67,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 768 && mobileMenu.classList.contains('active')) {
-            const focusInMenu = mobileMenu.contains(document.activeElement);
-            closeMobileMenu();
-            if (focusInMenu) {
+        if (window.innerWidth > 768) {
+            const focusInMobileNavigation = mobileMenu.contains(document.activeElement) || menuToggle.contains(document.activeElement);
+            if (mobileMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
+            if (focusInMobileNavigation) {
                 document.querySelector('.logo a').focus();
             }
         }
