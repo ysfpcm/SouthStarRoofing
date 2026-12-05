@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeMenu = document.querySelector('.close-menu');
     const mobileMenu = document.querySelector('.mobile-menu-overlay');
     const mobileLinks = document.querySelectorAll('.mobile-links a');
+    const desktopNav = document.querySelector('.nav-links');
 
     const closeMobileMenu = (restoreFocus = false) => {
         mobileMenu.classList.remove('active');
@@ -75,6 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (focusInMobileNavigation) {
                 document.querySelector('.logo a').focus();
             }
+        } else if (desktopNav.contains(document.activeElement)) {
+            menuToggle.focus();
         }
     });
 
