@@ -38,6 +38,21 @@ a {
     transition: var(--transition);
 }
 
+.skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 3000;
+    padding: 12px 20px;
+    background: var(--white);
+    color: var(--secondary-color);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
